@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Evaluation Result | EvalAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        <span>✦</span> EvalAI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('upload') }}"
+           class="nav-button">
+            New Evaluation
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="results-page">
+
+
+    <div class="results-heading">
+
+        <div>
+
+            <span class="badge">
+                EVALUATION COMPLETE
+            </span>
+
+            <h1>
+                {{ evaluation.student_name }}
+            </h1>
+
+            <p>
+                {{ evaluation.subject }}
+                ·
+                {{ evaluation.exam }}
+            </p>
+
+        </div>
+
+
+        {% if evaluation.teacher_verified %}
+
+        <span class="status verified large">
+            ✓ Teacher Verified
+        </span>
+
+        {% else %}
+
+        <span class="status pending large">
+            ● Pending Teacher Review
+        </span>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="results-grid">
+
+
+        <div class="score-card">
+
+            <span class="score-label">
+                AI SUGGESTED SCORE
+            </span>
+
+
+            <div class="big-score">
+
+                <strong>
+                    {{ evaluation.suggested_marks }}
+                </strong>
+
+                <span>
+                    / {{ evaluation.max_marks }}
+                </span>
+
+            </div>
+
+
+            <div class="score-percentage">
+
+                {{ evaluation.percentage }}%
+
+            </div>
+
+
+            <div class="score-status">
+
+                {{ evaluation.status }}
+
+            </div>
+
+        </div>
+
+
+        <div class="analysis-card">
+
+            <h2>Analysis</h2>
+
+
+            <div class="analysis-row">
+
+                <span>Keyword Coverage</span>
+
+                <strong>
+                    {{ evaluation.keyword_score }}%
+                </strong>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div
+                    style="width: {{ evaluation.keyword_score }}%">
+                </div>
+
+            </div>
+
+
+            <div class="analysis-row">
+
+                <span>Answer Similarity</span>
+
+                <strong>
+                    {{ evaluation.similarity_score }}%
+                </strong>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div
+                    style="width: {{ evaluation.similarity_score }}%">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="result-section">
+
+        <div class="result-section-header">
+
+            <div>
+
+                <span class="badge">
+                    AI FEEDBACK
+                </span>
+
+                <h2>
+                    Evaluation Feedback
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="feedback-box">
+
+            <div class="feedback-icon">
+                💡
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ evaluation.status }}
+                </strong>
+
+                <p>
+                    {{ evaluation.feedback }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="two-column">
+
+
+        <div class="result-section">
+
+            <h2>Matched Concepts</h2>
+
+            <div class="keyword-list">
+
+                {% for word in evaluation.matched_keywords %}
+
+                <span class="keyword matched">
+                    ✓ {{ word }}
+                </span>
+
+                {% else %}
+
+                <p>
+                    No major matching keywords found.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="result-section">
+
+            <h2>Missing Concepts</h2>
+
+            <div class="keyword-list">
+
+                {% for word in evaluation.missing_keywords %}
+
+                <span class="keyword missing">
+                    + {{ word }}
+                </span>
+
+                {% else %}
+
+                <p>
+                    No major missing concepts detected.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="two-column">
+
+
+        <div class="result-section">
+
+            <h2>Student Answer</h2>
+
+            <div class="answer-box">
+
+                {{ evaluation.student_answer }}
+
+            </div>
+
+        </div>
+
+
+        <div class="result-section">
+
+            <h2>Model Answer</h2>
+
+            <div class="answer-box">
+
+                {{ evaluation.model_answer }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="teacher-review">
+
+        <div>
+
+            <span class="badge">
+                TEACHER VERIFICATION
+            </span>
+
+            <h2>
+                Finalize Evaluation
+            </h2>
+
+            <p>
+                Review the AI suggestion and make changes
+                if required.
+            </p>
+
+        </div>
+
+
+        <div class="review-form">
+
+            <div class="form-group">
+
+                <label>
+                    Final Marks
+                </label>
+
+                <input
+                    type="number"
+                    id="finalMarks"
+                    value="{{ evaluation.final_marks }}"
+                    min="0"
+                    max="{{ evaluation.max_marks }}"
+                    step="0.5"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Final Feedback
+                </label>
+
+                <textarea
+                    id="finalFeedback"
+                    rows="4"
+                >{{ evaluation.final_feedback }}</textarea>
+
+            </div>
+
+
+            <button
+                class="primary-button"
+                onclick="saveTeacherReview('{{ evaluation.id }}')">
+
+                ✓ Save Final Evaluation
+
+            </button>
+
+            <div id="reviewMessage"></div>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | EvalAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<div class="dashboard-layout">
+
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>✦</span> EvalAI
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('home') }}">
+                🏠 Home
+            </a>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="active">
+                📊 Dashboard
+            </a>
+
+            <a href="{{ url_for('upload') }}">
+                📄 New Evaluation
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="teacher-box">
+                <span>👩‍🏫</span>
+
+                <div>
+                    <strong>Teacher Mode</strong>
+                    <small>Verification enabled</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <div class="dashboard-header">
+
+            <div>
+                <span class="badge">OVERVIEW</span>
+
+                <h1>Evaluation Dashboard</h1>
+
+                <p>
+                    Monitor AI-assisted answer evaluations.
+                </p>
+            </div>
+
+
+            <a href="{{ url_for('upload') }}"
+               class="primary-button">
+
+                + New Evaluation
+
+            </a>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <span>Total Evaluations</span>
+
+                <strong>
+                    {{ stats.total }}
+                </strong>
+
+                <small>All processed answers</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Average Score</span>
+
+                <strong>
+                    {{ stats.average }}%
+                </strong>
+
+                <small>Across all evaluations</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>High Scores</span>
+
+                <strong>
+                    {{ stats.high_scores }}
+                </strong>
+
+                <small>80% and above</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Pending Review</span>
+
+                <strong>
+                    {{ stats.pending }}
+                </strong>
+
+                <small>Awaiting teacher verification</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="card-title">
+
+                <div>
+                    <h2>Recent Evaluations</h2>
+                    <p>Latest answer evaluations</p>
+                </div>
+
+                <a href="{{ url_for('upload') }}"
+                   class="small-button">
+                    Evaluate New
+                </a>
+
+            </div>
+
+
+            {% if evaluations %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th></th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for item in evaluations %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ item.student_name }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ item.subject }}
+                            </td>
+
+                            <td>
+
+                                <strong>
+                                    {{ item.final_marks }}
+                                    /
+                                    {{ item.max_marks }}
+                                </strong>
+
+                                <small>
+                                    {{ item.percentage }}%
+                                </small>
+
+                            </td>
+
+                            <td>
+
+                                {% if item.teacher_verified %}
+
+                                <span class="status verified">
+                                    Verified
+                                </span>
+
+                                {% else %}
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ item.created_at }}
+                            </td>
+
+                            <td>
+
+                                <a href="{{ url_for(
+                                    'results',
+                                    evaluation_id=item.id
+                                ) }}"
+                                class="view-link">
+
+                                    View →
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <div>📄</div>
+
+                <h3>No evaluations yet</h3>
+
+                <p>
+                    Upload your first answer sheet
+                    to start an evaluation.
+                </p>
+
+                <a href="{{ url_for('upload') }}"
+                   class="primary-button">
+
+                    Start Evaluation
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="card-title">
+
+                <div>
+                    <h2>Evaluation Workflow</h2>
+                    <p>How the prototype works</p>
+                </div>
+
+            </div>
+
+
+            <div class="workflow-horizontal">
+
+                <div>
+                    <span>01</span>
+                    <strong>Upload</strong>
+                    <small>Answer sheet</small>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <strong>Analyze</strong>
+                    <small>Concepts</small>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <strong>Score</strong>
+                    <small>Suggested marks</small>
+                </div>
+
+                <div>
+                    <span>04</span>
+                    <strong>Verify</strong>
+                    <small>Teacher review</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

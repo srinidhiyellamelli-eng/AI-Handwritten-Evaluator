@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>New Evaluation | EvalAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        <span>✦</span> EvalAI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="upload-page">
+
+    <div class="page-heading">
+
+        <span class="badge">
+            NEW EVALUATION
+        </span>
+
+        <h1>Evaluate an Answer</h1>
+
+        <p>
+            Upload the answer sheet and provide the expected
+            answer for AI-assisted evaluation.
+        </p>
+
+    </div>
+
+
+    {% if error %}
+
+    <div class="error-message">
+        ⚠ {{ error }}
+    </div>
+
+    {% endif %}
+
+
+    <form method="POST"
+          action="{{ url_for('upload') }}"
+          enctype="multipart/form-data"
+          class="evaluation-form">
+
+
+        <div class="form-card">
+
+            <h2>1. Student Information</h2>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="student_name"
+                        placeholder="Enter student name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Subject
+                    </label>
+
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="e.g. Data Structures"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Examination
+                    </label>
+
+                    <input
+                        type="text"
+                        name="exam"
+                        placeholder="e.g. Mid Term Examination"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Maximum Marks
+                    </label>
+
+                    <input
+                        type="number"
+                        name="max_marks"
+                        value="10"
+                        min="1"
+                        max="100"
+                        step="0.5"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <h2>2. Upload Answer Sheet</h2>
+
+
+            <div class="upload-box">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <h3>
+                    Upload Answer Sheet
+                </h3>
+
+                <p>
+                    PNG, JPG, JPEG, WEBP or PDF
+                </p>
+
+                <label class="file-button">
+
+                    Choose File
+
+                    <input
+                        type="file"
+                        name="answer_sheet"
+                        id="answerSheet"
+                        accept=".png,.jpg,.jpeg,.webp,.pdf"
+                    >
+
+                </label>
+
+                <div id="fileName"
+                     class="file-name">
+                </div>
+
+            </div>
+
+
+            <div class="prototype-note">
+
+                <strong>💡 Prototype Mode</strong>
+
+                <p>
+                    The current prototype does not require
+                    an OCR installation. You can upload the
+                    answer sheet as evidence and enter the
+                    answer text below for evaluation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <h2>3. Answer Evaluation</h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    Student Answer
+                </label>
+
+                <textarea
+                    name="student_answer"
+                    rows="7"
+                    placeholder="Enter or paste the student's answer here for the prototype evaluation..."
+                ></textarea>
+
+                <small>
+                    Leave blank to use the built-in demonstration answer.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Model / Expected Answer
+                </label>
+
+                <textarea
+                    name="model_answer"
+                    rows="7"
+                    placeholder="Enter the expected/model answer..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Marking Scheme
+                </label>
+
+                <textarea
+                    name="marking_scheme"
+                    rows="4"
+                    placeholder="Example: Definition - 2 marks, Explanation - 3 marks, Examples - 2 marks..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="teacher-notice">
+
+            <div class="notice-icon">
+                👩‍🏫
+            </div>
+
+            <div>
+
+                <strong>
+                    Teacher-in-the-loop evaluation
+                </strong>
+
+                <p>
+                    AI only provides a preliminary suggestion.
+                    The teacher can review and modify the final
+                    marks before they are finalized.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="primary-button submit-button">
+
+            Analyze Answer →
+
+        </button>
+
+
+    </form>
+
+</main>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
